@@ -1,0 +1,25 @@
+﻿@model List<KitapMVC.Models.Kitap>
+
+@{
+    ViewData["Title"] = "Kitap Listesi";
+}
+
+<h2>Kitap Listesi</h2>
+
+<div class="row">
+    @foreach (var kitap in Model)
+    {
+        <div class="col-md-3 mb-3">
+            <div class="card h-100">
+                <img src="@kitap.Resim" class="card-img-top" alt="@kitap.KitapAdi" />
+                <div class="card-body">
+                    <h5 class="card-title">@kitap.KitapAdi</h5>
+                    <p class="card-text">@kitap.Kategori</p>
+                    <p class="card-text text-success">@kitap.Fiyati</p>
+                    <a href="/KitapMVC/Detay/@kitap.Id" class="btn btn-primary me-2">Detay</a>
+                    <a href="/Sepet/Ekle/@kitap.Id" class="btn btn-success">Sepete Ekle</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

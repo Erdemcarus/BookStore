@@ -1,0 +1,20 @@
+﻿@model KitapMVC.Models.Kitap
+
+@{
+    ViewData["Title"] = "Kitap Detayı";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <img src="@Model.Resim" class="img-fluid" alt="@Model.KitapAdi" />
+    </div>
+    <div class="col-md-8">
+        <h2>@Model.KitapAdi</h2>
+        <p><strong>Kategori:</strong> @Model.Kategori</p>
+        <p><strong>Fiyat:</strong> @Model.Fiyati ₺</p>
+        <p><strong>Barkod:</strong> @Model.Barkod</p>
+        
+        <a href="/Sepet/Ekle/@Model.Id" class="btn btn-success">Sepete Ekle</a>
+        <a href="/Favori/Ekle/@Model.Id" class="btn btn-warning">Favorilere Ekle</a>
+    </div>
+</div>

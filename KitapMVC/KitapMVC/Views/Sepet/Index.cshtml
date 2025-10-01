@@ -1,0 +1,38 @@
+﻿@model List<KitapMVC.Models.Kitap>
+
+@{
+    ViewData["Title"] = "Sepet";
+}
+
+<h2>Sepetiniz</h2>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Kitap</th>
+                <th>Kategori</th>
+                <th>Fiyat</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var kitap in Model)
+            {
+                <tr>
+                    <td>@(kitap.KitapAdi ?? "Bilinmeyen Kitap")</td>
+                    <td>@(kitap.Kategori ?? "Kategori Yok")</td>
+                    <td>@kitap.Fiyati ₺</td>
+                    <td>
+                        <a href="/Sepet/Sil/@kitap.Id" class="btn btn-danger btn-sm">Kaldır</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Sepetiniz boş.</p>
+}

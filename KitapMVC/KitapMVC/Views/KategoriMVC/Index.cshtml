@@ -1,0 +1,13 @@
+﻿@model List<KitapMVC.Models.Kategori>
+
+@{
+    ViewData["Title"] = "Kategoriler";
+}
+
+<h2>Kategoriler</h2>
+<ul>
+    @foreach (var kategori in Model)
+    {
+        <li>@kategori.KategoriAdi</li>
+    }
+</ul>
